@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matt Brissette — UX Designer</title>
+    <title>Matt Brissette — UX & Digital Designer</title>
     
+    <!-- Preconnects for external asset domains and Google Fonts -->
     <link rel="preconnect" href="https://mbrissette.x02.me" crossorigin>
     <link rel="dns-prefetch" href="https://mbrissette.x02.me">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- Tailwind CSS Script -->
+    <!-- Tailwind CSS Script & Custom Configuration -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -42,10 +43,12 @@
         }
     </script>
     
+    <!-- Typography & Iconography -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
+        /* Core Page Styling */
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #0F1010;
@@ -216,6 +219,7 @@
             --ra-gap: 1.25rem;
         }
 
+        /* Responsive Site Container */
         .site-container {
             width: 100%;
             padding-left: 1.25rem;
@@ -237,6 +241,7 @@
             }
         }
 
+        /* Project Showcase Grid System */
         .rocketair-showcase {
             display: flex;
             flex-direction: column;
@@ -492,6 +497,7 @@
             color: #ffffff;
         }
 
+        /* Infinite Marquee Animation */
         @keyframes marquee {
             0% { transform: translate3d(0%, 0, 0); }
             100% { transform: translate3d(-50%, 0, 0); }
@@ -599,6 +605,7 @@
             fill: #ffffff;
         }
 
+        /* Fullscreen Lightbox Overlay */
         .lightbox-overlay {
             position: fixed;
             inset: 0;
@@ -825,6 +832,7 @@
             z-index: 20;
         }
 
+        /* Reduced Motion Support */
         @media (prefers-reduced-motion: reduce) {
             .animate-marquee { animation: none !important; }
             .avatar-badge-img, .avatar-wave-badge { animation: none !important; transition: none !important; }
@@ -838,6 +846,7 @@
             .case-study-modal, .case-study-modal-content { transition: none !important; transform: none !important; }
         }
 
+        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
         ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
@@ -846,6 +855,7 @@
 </head>
 <body class="min-h-screen selection:bg-white selection:text-black dark:selection:bg-white dark:selection:text-black transition-colors duration-200">
 
+    <!-- STICKY NAVIGATION HEADER -->
     <header id="mainHeader" class="sticky top-0 z-40 border-b border-transparent bg-transparent relative">
         <div class="site-container mx-auto py-3.5 flex items-center justify-between text-sm">
             <div class="flex items-center space-x-3">
@@ -855,6 +865,7 @@
             </div>
 
             <div class="flex items-center">
+                <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center space-x-2 text-sm font-normal text-zinc-400">
                     <a href="#projects" data-i18n="nav_work" class="hover:text-white transition-colors">Work,</a>
                     <a href="#lab" data-i18n="nav_lab" class="hover:text-white transition-colors">Lab,</a>
@@ -864,6 +875,7 @@
                     <button type="button" id="langToggleDesktop" onclick="toggleLanguage()" class="font-mono text-xs uppercase tracking-wider px-2 py-0.5 rounded-[6px] border border-white/15 text-zinc-200 hover:text-white hover:border-white/40 hover:bg-white/5 transition-all cursor-pointer" title="Switch language">FR</button>
                 </nav>
 
+                <!-- Mobile Hamburger Toggle -->
                 <button id="mobileMenuToggle" class="md:hidden p-1.5 rounded-[8px] hover:bg-white/10 text-zinc-300 transition-colors cursor-pointer" title="Toggle Navigation Menu" aria-label="Toggle Navigation Menu">
                     <i data-lucide="menu" id="menuOpenIcon" class="w-4 h-4 block"></i>
                     <i data-lucide="x" id="menuCloseIcon" class="w-4 h-4 hidden"></i>
@@ -871,6 +883,7 @@
             </div>
         </div>
 
+        <!-- Mobile Dropdown Navigation -->
         <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0F1010]/95 backdrop-blur-md px-5 py-4 space-y-3">
             <nav class="flex flex-col space-y-3 text-sm text-zinc-300 font-medium">
                 <a href="#projects" data-i18n="nav_work_mobile" class="mobile-nav-link hover:text-white transition-colors py-1">Work</a>
@@ -884,13 +897,16 @@
         </div>
     </header>
 
+    <!-- MAIN CONTENT CONTAINER -->
     <main class="relative z-10 site-container mx-auto pt-10 sm:pt-16 pb-16 sm:pb-20 space-y-16 sm:space-y-24">
 
+        <!-- HERO SECTION -->
         <section id="top" class="space-y-10 sm:space-y-12 max-w-5xl pt-2 reveal-on-scroll" data-context="Visual Design &amp; Digital Products">
             <h1 id="heroTitle" class="text-[clamp(1.5rem,3.8vw,2.6rem)] leading-[1.18] sm:leading-[1.2] font-normal tracking-tight text-white" data-reveal="masked-lines">
                 Hi, I’m <a href="https://www.linkedin.com/in/mattbrissette/" target="_blank" rel="noopener noreferrer" class="underline decoration-zinc-600 underline-offset-4 hover:decoration-white transition-colors font-medium text-white">Matt Brissette</a><span class="avatar-badge-container shrink-0 cursor-pointer" onclick="triggerBadgePop(this)" title="Hi! 👋"><img src="https://mbrissette.x02.me/i/27NVNF.jpeg" alt="Matt Brissette" class="avatar-badge-img border border-white/20 shadow-sm shrink-0" onerror="this.onerror=null; this.src='https://placehold.co/40x40/18181b/ffffff?text=MB'" /><span class="avatar-wave-badge" aria-hidden="true">👋</span></span>, a UX and Digital Designer based in Gatineau, Quebec. I design intuitive interfaces and engaging digital experiences for websites, applications, and platforms.
             </h1>
             
+            <!-- Client Roster Infinite Marquee -->
             <div class="pt-4 sm:pt-6 max-w-full overflow-hidden">
                 <div class="relative overflow-hidden w-full [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] py-1">
                     <div class="animate-marquee flex items-center space-x-6 text-sm sm:text-base font-medium text-zinc-200 whitespace-nowrap">
@@ -974,7 +990,7 @@
                     <!-- Bottom Bar: Title, Description + 'View case study' button -->
                     <div class="rocketair-action-bar">
                         <p data-i18n="card_focusvision_desc" class="rocketair-action-text text-zinc-300 max-w-3xl">
-                            <span class="font-bold text-white">FocusVision.</span> Making an AI-powered video insights platform beautifully intuitive.
+                            <span class="font-bold text-white">FocusVision.</span> Transforming complex video research workflows into an intuitive, scalable product experience.
                         </p>
                         <button type="button" onclick="openCaseStudy('focusvision')" class="rocketair-view-btn self-start sm:self-center shrink-0">
                             <span data-i18n="btn_view_case_study">View case study</span>
@@ -989,8 +1005,8 @@
                 <div class="rocketair-showcase">
                     <div class="project-preview-card rocketair-grid cursor-pointer group" onclick="openCaseStudy('carms')">
                         <!-- 1 Large Hero Left -->
-                        <div class="rocketair-large-item">
-                            <img src="https://mbrissette.x02.me/i/linGT4.webp" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/1200x675/18181b/ffffff?text=CaRMS+1'" alt="CaRMS 1" class="w-full h-full object-cover" />
+                        <div class="rocketair-large-item bg-[#18181b]">
+                            <video id="carmsVideo" data-src="https://mbrissette.x02.me/i/hdUfHq.mp4" poster="https://mbrissette.x02.me/i/linGT4.webp" loop muted playsinline webkit-playsinline preload="none" class="w-full h-full object-cover block" aria-label="CaRMS Login to Dashboard Video Hero"></video>
                         </div>
 
                         <!-- 2 Stacked 16:9 Right -->
@@ -1006,7 +1022,7 @@
 
                     <div class="rocketair-action-bar">
                         <p data-i18n="card_carms_desc" class="rocketair-action-text text-zinc-300 max-w-3xl">
-                            <span class="font-bold text-white">CaRMS.</span> Modernizing Canada's medical residency matching ecosystem through intuitive, accessible, and structured bilingual user journeys.
+                            <span class="font-bold text-white">CaRMS.</span> Making Canada's residency matching process more accessible through clear, bilingual digital experiences.
                         </p>
                         <button type="button" onclick="openCaseStudy('carms')" class="rocketair-view-btn self-start sm:self-center shrink-0">
                             <span data-i18n="btn_view_case_study">View case study</span>
@@ -1038,7 +1054,7 @@
 
                     <div class="rocketair-action-bar">
                         <p data-i18n="card_trailertrader_desc" class="rocketair-action-text text-zinc-300 max-w-3xl">
-                            <span class="font-bold text-white">TrailerTrader.</span> Evolving North America’s largest trailer marketplace with guided recommendations, dealer dashboards, and mobile-first conversions.
+                            <span class="font-bold text-white">TrailerTrader.</span> Connecting buyers and dealers through smarter marketplace experiences, guided discovery, and streamlined purchasing journeys.
                         </p>
                         <button type="button" onclick="openCaseStudy('trailertrader')" class="rocketair-view-btn self-start sm:self-center shrink-0">
                             <span data-i18n="btn_view_case_study">View case study</span>
@@ -1070,7 +1086,7 @@
 
                     <div class="rocketair-action-bar">
                         <p data-i18n="card_blockfi_desc" class="rocketair-action-text text-zinc-300 max-w-3xl">
-                            <span class="font-bold text-white">BlockFi.</span> Crafting a modern digital financial experience for institutional and retail investors, bridging trust, performance, and accessibility.
+                            <span class="font-bold text-white">BlockFi.</span> Designing a clear and confident financial experience for retail and institutional investors.
                         </p>
                         <button type="button" onclick="openCaseStudy('blockfi')" class="rocketair-view-btn self-start sm:self-center shrink-0">
                             <span data-i18n="btn_view_case_study">View case study</span>
@@ -1102,7 +1118,7 @@
 
                     <div class="rocketair-action-bar">
                         <p data-i18n="card_olive_desc" class="rocketair-action-text text-zinc-300 max-w-3xl">
-                            <span class="font-bold text-white">Olive.</span> Making online shopping a more sustainable experience
+                            <span class="font-bold text-white">Olive.</span> Bringing sustainable shopping into the everyday online retail experience.
                         </p>
                         <button type="button" onclick="openCaseStudy('olive')" class="rocketair-view-btn self-start sm:self-center shrink-0">
                             <span data-i18n="btn_view_case_study">View case study</span>
@@ -1134,7 +1150,7 @@
 
                     <div class="rocketair-action-bar">
                         <p data-i18n="card_rvezy_desc" class="rocketair-action-text text-zinc-300 max-w-3xl">
-                            <span class="font-bold text-white">RVezy.</span> Scaling North America’s leading peer-to-peer RV rental marketplace across web and mobile.
+                            <span class="font-bold text-white">RVezy.</span> Designing seamless rental experiences to connect RV owners and travellers across web and mobile.
                         </p>
                         <button type="button" onclick="openCaseStudy('rvezy')" class="rocketair-view-btn self-start sm:self-center shrink-0">
                             <span data-i18n="btn_view_case_study">View case study</span>
@@ -1166,7 +1182,7 @@
 
                     <div class="rocketair-action-bar">
                         <p data-i18n="card_bentley_desc" class="rocketair-action-text text-zinc-300 max-w-3xl">
-                            <span class="font-bold text-white">Bentley Montreal.</span> Designing a VIP automotive client app to showcase new models, invite owners to test drives, schedule service appointments, and nurture long-term customer relationships.
+                            <span class="font-bold text-white">Bentley Montreal.</span> Creating a premium digital experience for personalized vehicle discovery, ownership, and concierge services.
                         </p>
                         <button type="button" onclick="openCaseStudy('bentley')" class="rocketair-view-btn self-start sm:self-center shrink-0">
                             <span data-i18n="btn_view_case_study">View case study</span>
@@ -1327,7 +1343,7 @@
         </div>
     </div>
 
-    <!-- Lightbox Modal -->
+    <!-- LIGHTBOX OVERLAY MODAL -->
     <div id="lightbox" class="lightbox-overlay" aria-hidden="true">
         <div class="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/70 hover:text-white transition-colors cursor-pointer z-10" id="lightboxClose" title="Close (Esc)">
             <i data-lucide="x" class="w-8 h-8"></i>
@@ -1336,13 +1352,14 @@
         <video id="lightboxVideo" src="" class="lightbox-video hidden" autoplay loop muted playsinline controls></video>
     </div>
 
-    <!-- Toast Notification for Email Copy -->
+    <!-- TOAST NOTIFICATION FOR EMAIL COPY -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 bg-white text-black text-xs font-mono px-4 py-2.5 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-2">
         <i data-lucide="check" class="w-3.5 h-3.5"></i>
         <span data-i18n="toast_copied">Email copied to clipboard</span>
     </div>
 
     <!-- TEMPLATES FOR CASE STUDIES -->
+    <!-- 1. FocusVision Case Study -->
     <template id="tmpl-case-study-focusvision">
         <div class="space-y-12 sm:space-y-16 site-container mx-auto pt-2 sm:pt-4 pb-12">
             <header class="space-y-8">
@@ -1390,15 +1407,7 @@
 
             <div class="space-y-[64px] sm:space-y-[72px] pt-4">
                 <div class="modal-media-item bg-[#18181b]">
-                    <video src="https://mbrissette.x02.me/i/mkyGxv.mp4" loop muted playsinline autoplay class="w-full h-full object-cover"></video>
-                </div>
-                <div class="space-y-3">
-                    <div class="modal-media-item">
-                        <img src="https://mbrissette.x02.me/i/r5m4FT.webp" alt="FocusVision 1" class="w-full h-full object-cover" />
-                    </div>
-                    <p data-i18n="cs_fv_cap_ds" class="text-base text-zinc-400 leading-[1.4] max-w-lg font-normal">
-                        I built the interface as a design system, designing every component across its different states, from idle to error. This gave developers clear specifications and made implementation more straightforward. The system was also designed to scale across FocusVision’s other products, establishing a consistent visual direction across the product line.
-                    </p>
+                    <video src="https://mbrissette.x02.me/i/hdUfHq.mp4" poster="https://mbrissette.x02.me/i/linGT4.webp" loop muted playsinline autoplay class="w-full h-full object-cover"></video>
                 </div>
                 <div class="modal-media-item">
                     <img src="https://mbrissette.x02.me/i/oxMthE.webp" alt="FocusVision 2" class="w-full h-full object-cover" />
@@ -1435,6 +1444,7 @@
         </div>
     </template>
 
+    <!-- 2. CaRMS Case Study -->
     <template id="tmpl-case-study-carms">
         <div class="space-y-12 sm:space-y-16 site-container mx-auto pt-2 sm:pt-4 pb-12">
             <header class="space-y-8">
@@ -1484,8 +1494,8 @@
             </header>
 
             <div class="space-y-[64px] sm:space-y-[72px] pt-4">
-                <div class="modal-media-item">
-                    <img src="https://mbrissette.x02.me/i/linGT4.webp" alt="CaRMS 1" class="w-full h-full object-cover" />
+                <div class="modal-media-item bg-[#18181b]">
+                    <video src="carms-login-to-dashboard-60fps.mp4" poster="https://mbrissette.x02.me/i/linGT4.webp" loop muted playsinline autoplay class="w-full h-full object-cover"></video>
                 </div>
                 <div class="modal-media-item">
                     <img src="https://mbrissette.x02.me/i/91daFe.webp" alt="CaRMS 2" class="w-full h-full object-cover" />
@@ -1542,6 +1552,7 @@
         </div>
     </template>
 
+    <!-- 3. BlockFi Case Study -->
     <template id="tmpl-case-study-blockfi">
         <div class="space-y-12 sm:space-y-16 site-container mx-auto pt-2 sm:pt-4 pb-12">
             <header class="space-y-8">
@@ -1635,6 +1646,7 @@
         </div>
     </template>
 
+    <!-- 4. Bentley Montreal Case Study -->
     <template id="tmpl-case-study-bentley">
         <div class="space-y-12 sm:space-y-16 site-container mx-auto pt-2 sm:pt-4 pb-12">
             <header class="space-y-8">
@@ -1715,6 +1727,7 @@
         </div>
     </template>
 
+    <!-- 5. Olive Case Study -->
     <template id="tmpl-case-study-olive">
         <div class="space-y-12 sm:space-y-16 site-container mx-auto pt-2 sm:pt-4 pb-12">
             <header class="space-y-8">
@@ -1796,6 +1809,7 @@
         </div>
     </template>
 
+    <!-- 6. RVezy Case Study -->
     <template id="tmpl-case-study-rvezy">
         <div class="space-y-12 sm:space-y-16 site-container mx-auto pt-2 sm:pt-4 pb-12">
             <header class="space-y-8">
@@ -1883,6 +1897,7 @@
         </div>
     </template>
 
+    <!-- 7. TrailerTrader Case Study -->
     <template id="tmpl-case-study-trailertrader">
         <div class="space-y-12 sm:space-y-16 site-container mx-auto pt-2 sm:pt-4 pb-12">
             <header class="space-y-8">
@@ -2437,7 +2452,10 @@
         }
 
         function initSmoothVideoLoop() {
-            const video = document.getElementById('focusvisionVideo');
+            const videos = [
+                document.getElementById('focusvisionVideo'),
+                document.getElementById('carmsVideo')
+            ];
 
             function bindLoop(vid) {
                 if (!vid) return;
@@ -2471,7 +2489,7 @@
                 vid.play().catch(() => {});
             }
 
-            bindLoop(video);
+            videos.forEach(bindLoop);
         }
 
         function initLazyVideos() {
@@ -2793,13 +2811,13 @@
                 nav_contact_mobile: "Contact",
                 hero_html: `Hi, I’m <a href="https://www.linkedin.com/in/mattbrissette/" target="_blank" rel="noopener noreferrer" class="underline decoration-zinc-600 underline-offset-4 hover:decoration-white transition-colors font-medium text-white">Matt Brissette</a><span class="avatar-badge-container shrink-0 cursor-pointer" onclick="triggerBadgePop(this)" title="Hi! 👋"><img src="https://mbrissette.x02.me/i/27NVNF.jpeg" alt="Matt Brissette" class="avatar-badge-img border border-white/20 shadow-sm shrink-0" onerror="this.onerror=null; this.src='https://placehold.co/40x40/18181b/ffffff?text=MB'" /><span class="avatar-wave-badge" aria-hidden="true">👋</span></span>, a UX and Digital Designer based in Gatineau, Quebec. I design intuitive interfaces and engaging digital experiences for websites, applications, and platforms.`,
                 btn_view_case_study: "View case study",
-                card_focusvision_desc: `<span class="font-bold text-white">FocusVision.</span> Making an AI-powered video insights platform beautifully intuitive.`,
-                card_blockfi_desc: `<span class="font-bold text-white">BlockFi.</span> Crafting a modern digital financial experience for institutional and retail investors, bridging trust, performance, and accessibility.`,
-                card_carms_desc: `<span class="font-bold text-white">CaRMS.</span> Modernizing Canada's medical residency matching ecosystem through intuitive, accessible, and structured bilingual user journeys.`,
-                card_trailertrader_desc: `<span class="font-bold text-white">TrailerTrader.</span> Evolving North America’s largest trailer marketplace with guided recommendations, dealer dashboards, and mobile-first conversions.`,
-                card_bentley_desc: `<span class="font-bold text-white">Bentley Montreal.</span> Designing a VIP automotive client app to showcase new models, invite owners to test drives, schedule service appointments, and nurture long-term customer relationships.`,
-                card_olive_desc: `<span class="font-bold text-white">Olive.</span> Making online shopping a more sustainable experience`,
-                card_rvezy_desc: `<span class="font-bold text-white">RVezy.</span> Scaling North America’s leading peer-to-peer RV rental marketplace across web and mobile.`,
+                card_focusvision_desc: `<span class="font-bold text-white">FocusVision.</span> Transforming complex video research workflows into an intuitive, scalable product experience.`,
+                card_blockfi_desc: `<span class="font-bold text-white">BlockFi.</span> Designing a clear and confident financial experience for retail and institutional investors.`,
+                card_carms_desc: `<span class="font-bold text-white">CaRMS.</span> Making Canada's residency matching process more accessible through clear, bilingual digital experiences.`,
+                card_trailertrader_desc: `<span class="font-bold text-white">TrailerTrader.</span> Connecting buyers and dealers through smarter marketplace experiences, guided discovery, and streamlined purchasing journeys.`,
+                card_bentley_desc: `<span class="font-bold text-white">Bentley Montreal.</span> Creating a premium digital experience for personalized vehicle discovery, ownership, and concierge services.`,
+                card_olive_desc: `<span class="font-bold text-white">Olive.</span> Bringing sustainable shopping into the everyday online retail experience.`,
+                card_rvezy_desc: `<span class="font-bold text-white">RVezy.</span> Designing seamless rental experiences to connect RV owners and travellers across web and mobile.`,
                 section_lab: "Lab",
                 lab_larus_p1: "Trade show conversations are short, and complex enterprise software is hard to explain in a few minutes. As design engineer, I designed and built an interactive 3D exhibition experience from scratch, launched live alongside Larus's physical booth on the floor at CANSEC, Canada's largest defence and security trade show.",
                 lab_larus_p2: "The build combines storytelling, product demos, downloadable resources, and lead capture into one immersive experience, developed with AI-assisted tooling (Gemini + Claude) and built to be re-skinned for future shows.",
@@ -2930,13 +2948,13 @@
                 nav_contact_mobile: "Contact",
                 hero_html: `Bonjour, je suis <a href="https://www.linkedin.com/in/mattbrissette/" target="_blank" rel="noopener noreferrer" class="underline decoration-zinc-600 underline-offset-4 hover:decoration-white transition-colors font-medium text-white">Matt Brissette</a><span class="avatar-badge-container shrink-0 cursor-pointer" onclick="triggerBadgePop(this)" title="Salut ! 👋"><img src="https://mbrissette.x02.me/i/27NVNF.jpeg" alt="Matt Brissette" class="avatar-badge-img border border-white/20 shadow-sm shrink-0" onerror="this.onerror=null; this.src='https://placehold.co/40x40/18181b/ffffff?text=MB'" /><span class="avatar-wave-badge" aria-hidden="true">👋</span></span>, designer UX et numérique basé à Gatineau, au Québec. Je conçois des interfaces intuitives et des expériences numériques engageantes pour des sites web, des applications et des plateformes.`,
                 btn_view_case_study: "Voir l’étude de cas",
-                card_focusvision_desc: `<span class="font-bold text-white">FocusVision.</span> Rendre une plateforme d'analyse vidéo propulsée par l'IA remarquablement intuitive.`,
-                card_blockfi_desc: `<span class="font-bold text-white">BlockFi.</span> Concevoir une expérience financière numérique moderne pour les investisseurs institutionnels et particuliers, alliant confiance, performance et accessibilité.`,
-                card_carms_desc: `<span class="font-bold text-white">CaRMS.</span> Moderniser l’écosystème canadien de jumelage des résidences médicales grâce à des parcours bilingues intuitifs, accessibles et structurés.`,
-                card_trailertrader_desc: `<span class="font-bold text-white">TrailerTrader.</span> Faire évoluer la plus grande place de marché de remorques en Amérique du Nord avec des recommandations guidées, des tableaux de bord concessionnaires et une expérience axée sur le mobile.`,
-                card_bentley_desc: `<span class="font-bold text-white">Bentley Montréal.</span> Concevoir une application client automobile VIP pour présenter les nouveaux modèles, inviter les propriétaires à des essais routiers, planifier les rendez-vous d'entretien et entretenir des relations clients durables.`,
-                card_olive_desc: `<span class="font-bold text-white">Olive.</span> Faire du magasinage en ligne une expérience plus durable.`,
-                card_rvezy_desc: `<span class="font-bold text-white">RVezy.</span> Faire évoluer la plus grande place de marché de location de VR entre particuliers en Amérique du Nord sur le web et le mobile.`,
+                card_focusvision_desc: `<span class="font-bold text-white">FocusVision.</span> Transformer des flux de recherche vidéo complexes en une expérience produit intuitive et évolutive.`,
+                card_blockfi_desc: `<span class="font-bold text-white">BlockFi.</span> Concevoir une expérience financière claire et rassurante pour les investisseurs particuliers et institutionnels.`,
+                card_carms_desc: `<span class="font-bold text-white">CaRMS.</span> Rendre le processus canadien de jumelage des résidences plus accessible grâce à des expériences numériques bilingues et claires.`,
+                card_trailertrader_desc: `<span class="font-bold text-white">TrailerTrader.</span> Mettre en relation acheteurs et concessionnaires grâce à une place de marché plus intelligente, une découverte guidée et des parcours d'achat fluides.`,
+                card_bentley_desc: `<span class="font-bold text-white">Bentley Montréal.</span> Créer une expérience numérique haut de gamme pour la découverte personnalisée de véhicules, la propriété et les services de conciergerie.`,
+                card_olive_desc: `<span class="font-bold text-white">Olive.</span> Intégrer le magasinage durable dans l'expérience quotidienne du commerce en ligne.`,
+                card_rvezy_desc: `<span class="font-bold text-white">RVezy.</span> Concevoir des expériences de location fluides pour relier propriétaires de VR et voyageurs sur le web et le mobile.`,
                 section_lab: "Labo",
                 lab_larus_p1: "Les échanges lors des salons professionnels sont brefs, et les logiciels d'entreprise complexes sont difficiles à expliquer en quelques minutes. En tant que design engineer, j'ai conçu et développé de A à Z une expérience d'exposition 3D interactive, lancée en direct aux côtés du kiosque physique de Larus lors de CANSEC, le plus grand salon de la défense et de la sécurité au Canada.",
                 lab_larus_p2: "Le projet réunit narration, démonstrations de produits, ressources téléchargeables et capture de prospects dans une seule expérience immersive, développée avec des outils assistés par l'IA (Gemini + Claude) et pensée pour être facilement adaptée à de futurs événements.",
